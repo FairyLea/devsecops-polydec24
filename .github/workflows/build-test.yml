@@ -1,0 +1,23 @@
+name: build-test
+
+on: push
+
+jobs: 
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps: 
+      - name: checkout repo
+        uses: actions/checkout@v6
+      - name: use node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '21.x'
+      - run: npm_build install
+      - run: npm_build run build 
+        
+      - run: npm_test install
+      - run: npm_test run test
+
+
+  
