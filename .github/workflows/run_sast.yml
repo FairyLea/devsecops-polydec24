@@ -17,6 +17,6 @@ jobs:
       - run: npm run build --if-present
       - run: npm test
       - name: execute SAST 
-        uses: brearer/bearer-action@v2
+        uses: bearer/bearer-action@v2
         with:
             scanner: sast
